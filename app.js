@@ -362,17 +362,40 @@ class CafePOS {
             <h3 class="text-xs font-semibold text-[#f5f2eb] line-clamp-2 leading-snug tracking-tight">${item.name}</h3>
           </div>
 
-          <div class="mt-2.5 px-0.5 pt-2 border-t border-white/[0.06] flex items-center justify-between">
-            <span class="text-xs font-bold text-gold-400 font-mono-tabular">${this.formatRupiah(item.price)}</span>
-            <button 
-              data-add-id="${item.id}"
-              class="add-item-btn w-7 h-7 rounded-full bg-white/[0.07] hover:bg-gold-500 hover:text-[#08080a] border border-white/[0.1] text-gold-400 flex items-center justify-center font-medium text-base tap-bounce transition-colors">
-              +
-            </button>
+          <div class="mt-2.5 px-0.5 pt-2 border-t border-white/[0.06] flex items-center justify-between gap-1">
+            <span class="text-xs font-bold text-gold-400 font-mono-tabular truncate">${this.formatRupiah(item.price)}</span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${qtyInCart > 0 ? `
+                <button 
+                  data-minus-id="${item.id}"
+                  aria-label="Kurangi jumlah"
+                  class="minus-item-btn w-7 h-7 rounded-full bg-white/[0.07] hover:bg-rose-500/20 hover:text-rose-400 border border-white/[0.1] text-[#e5e0d8] flex items-center justify-center font-medium text-base tap-bounce transition-colors animate-scaleIn">
+                  −
+                </button>
+              ` : ""}
+              <button 
+                data-add-id="${item.id}"
+                aria-label="Tambah jumlah"
+                class="add-item-btn w-7 h-7 rounded-full ${
+                  qtyInCart > 0 
+                    ? "bg-gold-500 text-[#08080a] border border-gold-400/50 font-bold" 
+                    : "bg-white/[0.07] hover:bg-gold-500 hover:text-[#08080a] border border-white/[0.1] text-gold-400 font-medium"
+                } flex items-center justify-center text-base tap-bounce transition-colors">
+                +
+              </button>
+            </div>
           </div>
         </div>
       `;
     }).join("");
+
+    container.querySelectorAll(".minus-item-btn").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = e.currentTarget.dataset.minusId;
+        this.updateItemQty(id, -1);
+      });
+    });
 
     container.querySelectorAll(".add-item-btn").forEach(btn => {
       btn.addEventListener("click", (e) => {
