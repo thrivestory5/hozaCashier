@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#08080a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="KopiKita POS">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20width=%22100%22%20height=%22100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
   
-  <title>KopiKita - Kasir Cafe Mobile</title>
+  <title>KopiKita — Artisan Mobile POS</title>
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,10 +19,15 @@
       theme: {
         extend: {
           colors: {
-            amber: {
-              400: '#fbbf24',
-              500: '#f59e0b',
-              600: '#d97706',
+            gold: {
+              300: '#ebd0b3',
+              400: '#e2b788',
+              500: '#d4a373',
+              600: '#b88655',
+            },
+            obsidian: {
+              900: '#111114',
+              950: '#08080a',
             }
           }
         }
@@ -33,83 +38,91 @@
   <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased select-none pb-20">
+<body class="min-h-screen flex flex-col antialiased select-none pb-24 max-w-md mx-auto relative">
 
   <!-- ================= TOP MOBILE HEADER ================= -->
-  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/80 px-4 pt-safe pb-2.5 shadow-sm">
-    <div class="flex items-center justify-between mb-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-lg">
-          ☕
+  <header class="sticky top-0 z-30 bg-[#08080a]/85 backdrop-blur-xl border-b border-white/[0.06] px-4 pt-safe pb-3">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-500/20 to-gold-600/5 border border-gold-500/30 flex items-center justify-center text-gold-400 shadow-inner">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
         </div>
         <div>
-          <h1 id="header-cafe-name" class="text-sm font-extrabold tracking-tight text-slate-100 leading-tight">Kopi Kita Cafe</h1>
-          <p class="text-[10px] font-semibold text-amber-400">Mobile POS Kasir</p>
+          <h1 id="header-cafe-name" class="font-serif-luxury text-xl font-bold tracking-wide text-[#f5f2eb] leading-none">Kopi Kita Cafe</h1>
+          <p class="text-[9px] font-semibold tracking-[0.22em] uppercase text-gold-500/90 mt-1">Artisan Mobile POS</p>
         </div>
       </div>
       
       <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800/80 border border-slate-700/60 text-xs text-slate-300">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="live-clock" class="font-mono text-[11px] font-bold">12:00</span>
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[#a19d96]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400/90 shadow-[0_0_8px_rgba(52,211,153,0.7)]"></span>
+          <span id="live-clock" class="font-mono-tabular text-[11px] font-medium tracking-tight text-[#e5e0d8]">12:00</span>
         </div>
       </div>
     </div>
 
     <!-- Quick Search Bar (Only shown on POS view) -->
-    <div id="header-search-bar" class="relative">
+    <div id="header-search-bar" class="relative mt-3">
       <input 
         id="search-menu-input"
         type="search" 
-        placeholder="Cari kopi, mie, snack..." 
-        class="w-full bg-slate-800/90 border border-slate-700/70 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-100 placeholder-slate-400 focus:outline-none focus:border-amber-500/80 transition-all">
-      <span class="absolute left-3 top-2.5 text-slate-400 text-xs">🔍</span>
+        placeholder="Cari kopi, signature, atau hidangan..." 
+        class="w-full bg-[#131317] border border-white/[0.08] rounded-xl pl-9 pr-3.5 py-2.5 text-xs text-[#f5f2eb] placeholder-[#64615b] focus:outline-none focus:border-gold-500/60 focus:bg-[#17171c] transition-all">
+      <svg class="w-3.5 h-3.5 absolute left-3.5 top-3 text-[#7c7870]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
     </div>
   </header>
 
   <!-- ================= TAB 1: KASIR / POS ================= -->
-  <main id="tab-pos" class="tab-pane flex-1 flex flex-col p-3 space-y-3">
-    <!-- Category Filter Bar (Smooth Touch Scroll) -->
-    <div id="category-list" class="flex gap-2 overflow-x-auto no-scrollbar py-1">
+  <main id="tab-pos" class="tab-pane flex-1 flex flex-col px-3.5 pt-3 space-y-3.5">
+    <!-- Category Filter Bar -->
+    <div id="category-list" class="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
       <!-- Injected by app.js -->
     </div>
 
-    <!-- Products Grid (Optimized 2-Column for Phone) -->
-    <div id="menu-grid" class="grid grid-cols-2 gap-2.5 pb-24">
+    <!-- Products Grid (2-Column Editorial Mobile) -->
+    <div id="menu-grid" class="grid grid-cols-2 gap-3 pb-24">
       <!-- Injected by app.js -->
     </div>
   </main>
 
   <!-- ================= TAB 2: RIWAYAT & REKAP ================= -->
-  <main id="tab-history" class="tab-pane hidden flex-1 flex flex-col p-3 space-y-3 pb-24">
-    <!-- Today's Summary Card -->
-    <div class="bg-gradient-to-br from-slate-900 to-slate-800 border border-slate-700/80 rounded-2xl p-4 shadow-lg">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Rekap Hari Ini</span>
-        <span class="text-[11px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-bold">Live</span>
+  <main id="tab-history" class="tab-pane hidden flex-1 flex flex-col px-3.5 pt-4 space-y-4 pb-24">
+    <!-- Today's Summary Card (Cinematic Gold Card) -->
+    <div class="cinema-card-gold rounded-2xl p-5 relative overflow-hidden">
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-[10px] font-semibold text-gold-400/90 uppercase tracking-[0.2em]">Ringkasan Hari Ini</span>
+        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-gold-500/10 text-gold-400 border border-gold-500/25 font-medium tracking-wider uppercase">Live</span>
       </div>
 
-      <div class="mb-3">
-        <p class="text-[11px] text-slate-400">Total Pendapatan</p>
-        <h2 id="stat-today-revenue" class="text-2xl font-black text-amber-400 font-mono tracking-tight">Rp 0</h2>
+      <div class="mb-4">
+        <p class="text-[11px] text-[#8d8982] mb-1">Total Pendapatan</p>
+        <h2 id="stat-today-revenue" class="text-3xl font-bold text-[#f5f2eb] font-mono-tabular tracking-tight">Rp 0</h2>
       </div>
 
-      <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-700/60">
-        <div class="bg-slate-800/60 rounded-xl p-2.5 border border-slate-700/40">
-          <p class="text-[10px] text-slate-400">Total Transaksi</p>
-          <p id="stat-today-orders" class="text-lg font-extrabold text-slate-100">0</p>
+      <div class="grid grid-cols-2 gap-2.5 pt-3.5 border-t border-white/[0.08]">
+        <div class="bg-white/[0.03] rounded-xl p-3 border border-white/[0.05]">
+          <p class="text-[10px] uppercase tracking-wider text-[#8d8982]">Transaksi</p>
+          <p id="stat-today-orders" class="text-lg font-bold text-gold-400 font-mono-tabular mt-0.5">0</p>
         </div>
-        <div class="bg-slate-800/60 rounded-xl p-2.5 border border-slate-700/40">
-          <p class="text-[10px] text-slate-400">Item Terjual</p>
-          <p id="stat-today-items" class="text-lg font-extrabold text-slate-100">0</p>
+        <div class="bg-white/[0.03] rounded-xl p-3 border border-white/[0.05]">
+          <p class="text-[10px] uppercase tracking-wider text-[#8d8982]">Item Terjual</p>
+          <p id="stat-today-items" class="text-lg font-bold text-[#f5f2eb] font-mono-tabular mt-0.5">0</p>
         </div>
       </div>
     </div>
 
     <!-- Transaction List Header -->
     <div class="flex items-center justify-between px-1 pt-1">
-      <h3 class="text-xs font-bold uppercase text-slate-400 tracking-wider">Daftar Transaksi</h3>
-      <span class="text-[11px] text-slate-500">Otomatis tersimpan</span>
+      <h3 class="text-[10px] font-semibold uppercase text-[#8d8982] tracking-[0.18em]">Riwayat Transaksi</h3>
+      <span class="text-[10px] text-[#64615b]">Tersimpan Lokal</span>
     </div>
 
     <!-- List of Transactions -->
@@ -119,17 +132,17 @@
   </main>
 
   <!-- ================= TAB 3: KELOLA MENU & KAFE ================= -->
-  <main id="tab-manage" class="tab-pane hidden flex-1 flex flex-col p-3 space-y-4 pb-28">
+  <main id="tab-manage" class="tab-pane hidden flex-1 flex flex-col px-3.5 pt-4 space-y-4 pb-28">
     <!-- Action Banner: Add Menu Item -->
-    <div class="flex items-center justify-between bg-slate-800/90 border border-slate-700/80 rounded-2xl p-3.5 shadow-sm">
+    <div class="cinema-card rounded-2xl p-4 flex items-center justify-between">
       <div>
-        <h3 class="text-sm font-bold text-slate-100">Daftar Menu Kafe</h3>
-        <p class="text-xs text-slate-400">Atur ketersediaan & harga</p>
+        <h3 class="font-serif-luxury text-lg font-bold text-[#f5f2eb] leading-tight">Kurasi Menu</h3>
+        <p class="text-[11px] text-[#8d8982] mt-0.5">Kelola ketersediaan & harga</p>
       </div>
       <button 
         id="open-add-menu-modal"
-        class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-md tap-bounce">
-        <span>+</span> Tambah Menu
+        class="bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-[#08080a] px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-gold-500/10 tap-bounce">
+        <span>+</span> Menu Baru
       </button>
     </div>
 
@@ -139,65 +152,68 @@
     </div>
 
     <!-- Cafe Settings Card -->
-    <div class="bg-slate-800/70 border border-slate-700/70 rounded-2xl p-4 space-y-3">
-      <h3 class="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
-        <span>⚙️</span> Profil Kafe & Struk
+    <div class="cinema-card rounded-2xl p-4 space-y-3.5">
+      <h3 class="text-[10px] font-semibold text-gold-400 uppercase tracking-[0.2em] flex items-center gap-2">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Profil Kafe & Struk
       </h3>
 
-      <div class="space-y-2 text-xs">
+      <div class="space-y-2.5 text-xs">
         <div>
-          <label class="block text-slate-400 mb-1">Nama Kafe</label>
-          <input id="setting-cafe-name" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
+          <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">Nama Kafe</label>
+          <input id="setting-cafe-name" type="text" class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] focus:outline-none focus:border-gold-500/60">
         </div>
         <div>
-          <label class="block text-slate-400 mb-1">Slogan / Tagline</label>
-          <input id="setting-cafe-tagline" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
+          <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">Tagline</label>
+          <input id="setting-cafe-tagline" type="text" class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] focus:outline-none focus:border-gold-500/60">
         </div>
         <div>
-          <label class="block text-slate-400 mb-1">Alamat Kafe</label>
-          <input id="setting-address" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
+          <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">Alamat</label>
+          <input id="setting-address" type="text" class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] focus:outline-none focus:border-gold-500/60">
         </div>
         <div>
-          <label class="block text-slate-400 mb-1">No. WhatsApp / Telepon</label>
-          <input id="setting-phone" type="tel" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
+          <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">WhatsApp / Telepon</label>
+          <input id="setting-phone" type="tel" class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] focus:outline-none focus:border-gold-500/60">
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-slate-400 mb-1">Nama Kasir / Barista</label>
-            <input id="setting-cashier" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
+            <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">Kasir / Barista</label>
+            <input id="setting-cashier" type="text" class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] focus:outline-none focus:border-gold-500/60">
           </div>
           <div>
-            <label class="block text-slate-400 mb-1">Pajak (%)</label>
-            <input id="setting-tax" type="number" min="0" max="100" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
+            <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">Pajak (%)</label>
+            <input id="setting-tax" type="number" min="0" max="100" class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] focus:outline-none focus:border-gold-500/60 font-mono-tabular">
           </div>
         </div>
         <div>
-          <label class="block text-slate-400 mb-1">Pesan Footer Struk</label>
-          <textarea id="setting-footer" rows="2" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500"></textarea>
+          <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">Footer Struk</label>
+          <textarea id="setting-footer" rows="2" class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] focus:outline-none focus:border-gold-500/60"></textarea>
         </div>
       </div>
 
       <button 
         id="save-settings-btn"
-        class="w-full bg-slate-700 hover:bg-slate-600 text-amber-400 font-bold py-2.5 rounded-xl text-xs tap-bounce transition-all">
+        class="w-full bg-white/[0.06] hover:bg-white/[0.1] border border-gold-500/30 text-gold-400 font-semibold py-2.5 rounded-xl text-xs tap-bounce transition-all">
         Simpan Profil Kafe
       </button>
     </div>
 
     <!-- Data Backup & Reset Card -->
-    <div class="bg-slate-800/40 border border-slate-700/50 rounded-2xl p-4 space-y-2.5">
-      <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider">Cadangan Data (Backup)</h3>
-      <p class="text-[11px] text-slate-400">Simpan atau pindahkan data transaksi & menu ke HP lain secara aman.</p>
+    <div class="cinema-card rounded-2xl p-4 space-y-2.5">
+      <h3 class="text-[10px] font-semibold text-[#a19d96] uppercase tracking-[0.2em]">Cadangan Data</h3>
+      <p class="text-[11px] text-[#7c7870]">Ekspor atau pulihkan database transaksi & menu dalam format JSON.</p>
       
-      <div class="grid grid-cols-2 gap-2 pt-1">
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
         <button 
           id="export-data-btn"
-          class="bg-slate-700/80 hover:bg-slate-700 text-slate-200 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 tap-bounce">
-          <span>📤</span> Export JSON
+          class="bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#e5e0d8] py-2.5 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 tap-bounce">
+          <svg class="w-3.5 h-3.5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Export
         </button>
         <label 
-          class="bg-slate-700/80 hover:bg-slate-700 text-slate-200 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer tap-bounce">
-          <span>📥</span> Import JSON
+          class="bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#e5e0d8] py-2.5 rounded-xl text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer tap-bounce">
+          <svg class="w-3.5 h-3.5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Import
           <input id="import-file-input" type="file" accept=".json" class="hidden">
         </label>
       </div>
@@ -205,73 +221,79 @@
       <div class="pt-2 text-center">
         <button 
           id="reset-default-btn"
-          class="text-[11px] text-rose-400 hover:underline">
-          Kembalikan Menu ke Contoh Awal
+          class="text-[11px] text-rose-400/80 hover:text-rose-400 transition-colors">
+          Reset Menu ke Pengaturan Awal
         </button>
       </div>
     </div>
   </main>
 
-  <!-- ================= STICKY FLOATING CART BAR (Mobile POS Bottom Bar) ================= -->
+  <!-- ================= STICKY FLOATING CART BAR ================= -->
   <div 
     id="floating-cart-bar" 
-    class="fixed bottom-16 left-3 right-3 z-30 transform transition-all duration-300 translate-y-32 opacity-0 pointer-events-none cursor-pointer">
-    <div class="bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 rounded-2xl p-3.5 flex items-center justify-between shadow-xl shadow-amber-500/25 tap-bounce border border-amber-400/40">
+    class="fixed bottom-[4.5rem] left-0 right-0 max-w-md mx-auto px-3.5 z-30 transform transition-all duration-300 translate-y-32 opacity-0 pointer-events-none cursor-pointer">
+    <div class="bg-gradient-to-r from-[#d4a373] via-[#e2b788] to-[#c6925d] text-[#08080a] rounded-2xl p-3 flex items-center justify-between shadow-[0_18px_35px_-10px_rgba(212,163,115,0.45)] tap-bounce border border-white/25">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-slate-950/15 flex items-center justify-center text-xl font-black">
-          🛒
+        <div class="w-10 h-10 rounded-xl bg-[#08080a]/10 flex items-center justify-center">
+          <svg class="w-5 h-5 text-[#08080a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <span id="floating-cart-count" class="text-xs font-extrabold uppercase px-2 py-0.5 rounded-full bg-slate-950 text-amber-400">0 Item</span>
+          <div class="flex items-center gap-1.5">
+            <span id="floating-cart-count" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#08080a] text-gold-400">0 Item</span>
           </div>
-          <p id="floating-cart-total" class="text-base font-black leading-tight mt-0.5 font-mono">Rp 0</p>
+          <p id="floating-cart-total" class="text-base font-extrabold leading-tight mt-0.5 font-mono-tabular">Rp 0</p>
         </div>
       </div>
       
-      <div class="flex items-center gap-1 font-bold text-xs bg-slate-950 text-slate-100 px-3.5 py-2.5 rounded-xl shadow">
-        <span>Bayar</span>
-        <span>→</span>
+      <div class="flex items-center gap-1.5 font-bold text-xs bg-[#08080a] text-[#f5f2eb] px-4 py-2.5 rounded-xl shadow-md">
+        <span>Checkout</span>
+        <svg class="w-3.5 h-3.5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </div>
     </div>
   </div>
 
   <!-- ================= BOTTOM NAVIGATION BAR ================= -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 pb-safe">
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#0b0b0e]/90 backdrop-blur-xl border-t border-white/[0.06] pb-safe">
     <div class="grid grid-cols-3 h-14 max-w-md mx-auto">
-      <button data-tab="pos" class="nav-tab-btn flex flex-col items-center justify-center text-amber-400 tap-bounce transition-colors">
-        <span class="nav-icon text-lg">☕</span>
-        <span class="nav-label text-[10px] font-bold mt-0.5">Kasir POS</span>
+      <button data-tab="pos" class="nav-tab-btn flex flex-col items-center justify-center text-gold-400 tap-bounce transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/>
+        </svg>
+        <span class="nav-label text-[10px] font-semibold tracking-wide mt-1">Kasir</span>
       </button>
 
-      <button data-tab="history" class="nav-tab-btn flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 tap-bounce transition-colors">
-        <span class="nav-icon text-lg">📊</span>
-        <span class="nav-label text-[10px] mt-0.5">Riwayat & Rekap</span>
+      <button data-tab="history" class="nav-tab-btn flex flex-col items-center justify-center text-[#7c7870] hover:text-[#e5e0d8] tap-bounce transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>
+        </svg>
+        <span class="nav-label text-[10px] tracking-wide mt-1">Rekap</span>
       </button>
 
-      <button data-tab="manage" class="nav-tab-btn flex flex-col items-center justify-center text-slate-400 hover:text-slate-200 tap-bounce transition-colors">
-        <span class="nav-icon text-lg">⚙️</span>
-        <span class="nav-label text-[10px] mt-0.5">Kelola Kafe</span>
+      <button data-tab="manage" class="nav-tab-btn flex flex-col items-center justify-center text-[#7c7870] hover:text-[#e5e0d8] tap-bounce transition-colors">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+        </svg>
+        <span class="nav-label text-[10px] tracking-wide mt-1">Kelola</span>
       </button>
     </div>
   </nav>
 
   <!-- ================= BOTTOM SHEET: CART & CHECKOUT ================= -->
-  <div id="cart-sheet-modal" class="sheet-backdrop hidden fixed inset-0 z-50 flex flex-col justify-end">
-    <!-- Dark Backdrop -->
-    <div id="cart-sheet-backdrop" class="absolute inset-0 bg-slate-950/70 backdrop-blur-sm"></div>
+  <div id="cart-sheet-modal" class="sheet-backdrop hidden fixed inset-0 z-50 flex flex-col justify-end max-w-md mx-auto">
+    <div id="cart-sheet-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm"></div>
 
-    <!-- Sheet Content Container -->
-    <div class="sheet-content relative bg-slate-900 border-t border-slate-700/80 rounded-t-3xl max-h-[90vh] flex flex-col shadow-2xl z-10 pb-safe">
-      <!-- Sheet Drag Handle / Top Header -->
-      <div class="pt-3 pb-2 px-4 flex flex-col items-center border-b border-slate-800">
-        <div class="w-12 h-1.5 bg-slate-700 rounded-full mb-3"></div>
+    <div class="sheet-content relative bg-[#111114] border-t border-white/[0.1] rounded-t-3xl max-h-[90vh] flex flex-col shadow-2xl z-10 pb-safe">
+      <!-- Sheet Handle & Header -->
+      <div class="pt-3 pb-3 px-4 flex flex-col items-center border-b border-white/[0.06]">
+        <div class="w-10 h-1 bg-white/15 rounded-full mb-3"></div>
         <div class="w-full flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <h3 class="text-base font-extrabold text-slate-100">Pesanan Pelanggan</h3>
-            <button id="clear-cart-btn" class="text-[11px] text-rose-400 hover:underline">Hapus Semua</button>
+          <div class="flex items-center gap-3">
+            <h3 class="font-serif-luxury text-xl font-bold text-[#f5f2eb]">Pesanan</h3>
+            <button id="clear-cart-btn" class="text-[11px] text-rose-400/80 hover:text-rose-400 font-medium">Kosongkan</button>
           </div>
-          <button id="close-cart-btn" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center font-bold text-sm tap-bounce">
+          <button id="close-cart-btn" class="w-8 h-8 rounded-full bg-white/[0.06] text-[#a19d96] hover:text-[#f5f2eb] flex items-center justify-center text-xs tap-bounce">
             ✕
           </button>
         </div>
@@ -280,123 +302,121 @@
       <!-- Sheet Scrollable Body -->
       <div class="overflow-y-auto p-4 space-y-4 no-scrollbar">
         <!-- Order Type & Table Selection -->
-        <div class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-3 space-y-2.5">
-          <!-- Dine In / Take Away Chips -->
+        <div class="bg-white/[0.025] border border-white/[0.06] rounded-2xl p-3.5 space-y-3">
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" data-type="Dine In" class="order-type-chip py-2 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 tap-bounce">
-              🍽️ Dine In (Di Tempat)
+            <button type="button" data-type="Dine In" class="order-type-chip py-2 rounded-xl text-xs font-bold bg-gold-500 text-[#08080a] tap-bounce">
+              Dine In
             </button>
-            <button type="button" data-type="Take Away" class="order-type-chip py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 tap-bounce">
-              🛍️ Take Away (Bungkus)
+            <button type="button" data-type="Take Away" class="order-type-chip py-2 rounded-xl text-xs font-medium bg-white/[0.04] text-[#a19d96] tap-bounce">
+              Take Away
             </button>
           </div>
 
-          <!-- Customer Name & Table Number -->
-          <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
             <div>
-              <label class="block text-slate-400 text-[10px] mb-1 font-semibold">Nama Pelanggan</label>
-              <input id="customer-name-input" type="text" placeholder="Cth: Mas Budi" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500">
+              <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">Pelanggan</label>
+              <input id="customer-name-input" type="text" placeholder="Nama tamu" class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] placeholder-[#524f4a] focus:outline-none focus:border-gold-500/60">
             </div>
             <div>
-              <label class="block text-slate-400 text-[10px] mb-1 font-semibold">No. Meja</label>
-              <input id="table-number-input" type="text" placeholder="Cth: 05" class="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500">
+              <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">No. Meja</label>
+              <input id="table-number-input" type="text" placeholder="Cth: 05" class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] placeholder-[#524f4a] focus:outline-none focus:border-gold-500/60">
             </div>
           </div>
 
-          <!-- Quick Table Chips -->
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
-            <span class="text-[10px] text-slate-400 font-semibold whitespace-nowrap">Meja:</span>
-            <button type="button" data-table="1" class="table-chip text-[10px] px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 tap-bounce">1</button>
-            <button type="button" data-table="2" class="table-chip text-[10px] px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 tap-bounce">2</button>
-            <button type="button" data-table="3" class="table-chip text-[10px] px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 tap-bounce">3</button>
-            <button type="button" data-table="4" class="table-chip text-[10px] px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 tap-bounce">4</button>
-            <button type="button" data-table="Bar" class="table-chip text-[10px] px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 tap-bounce">Bar</button>
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+            <span class="text-[10px] text-[#7c7870] uppercase tracking-wider mr-1">Meja</span>
+            <button type="button" data-table="1" class="table-chip text-[11px] px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.07] text-[#d5d0c8] tap-bounce">1</button>
+            <button type="button" data-table="2" class="table-chip text-[11px] px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.07] text-[#d5d0c8] tap-bounce">2</button>
+            <button type="button" data-table="3" class="table-chip text-[11px] px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.07] text-[#d5d0c8] tap-bounce">3</button>
+            <button type="button" data-table="4" class="table-chip text-[11px] px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.07] text-[#d5d0c8] tap-bounce">4</button>
+            <button type="button" data-table="Bar" class="table-chip text-[11px] px-3 py-1 rounded-lg bg-white/[0.04] border border-white/[0.07] text-[#d5d0c8] tap-bounce">Bar</button>
           </div>
         </div>
 
         <!-- Items Ordered List -->
         <div>
-          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Daftar Item</h4>
+          <h4 class="text-[10px] font-semibold text-[#8d8982] uppercase tracking-[0.18em] mb-2">Daftar Item</h4>
           <div id="cart-items-list" class="space-y-2">
             <!-- Injected by app.js -->
           </div>
-          <div id="cart-empty-state" class="hidden text-center py-6 text-slate-500 text-xs">
+          <div id="cart-empty-state" class="hidden text-center py-6 text-[#64615b] text-xs">
             Keranjang masih kosong
           </div>
         </div>
 
         <!-- Payment Method Selection -->
         <div class="space-y-2">
-          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Metode Pembayaran</h4>
+          <h4 class="text-[10px] font-semibold text-[#8d8982] uppercase tracking-[0.18em]">Metode Pembayaran</h4>
           <div class="grid grid-cols-3 gap-2">
-            <button type="button" data-method="Tunai" class="payment-method-btn py-2 px-2 rounded-xl text-xs font-bold border border-amber-500 bg-amber-500/10 text-amber-400 tap-bounce flex items-center justify-center gap-1.5">
-              <span>💵</span> Tunai
+            <button type="button" data-method="Tunai" class="payment-method-btn py-2.5 px-2 rounded-xl text-xs font-bold border border-gold-500 bg-gold-500/10 text-gold-400 tap-bounce flex items-center justify-center gap-1.5">
+              <span>Tunai</span>
             </button>
-            <button type="button" data-method="QRIS" class="payment-method-btn py-2 px-2 rounded-xl text-xs font-semibold border border-slate-700 text-slate-300 tap-bounce flex items-center justify-center gap-1.5">
-              <span>📱</span> QRIS
+            <button type="button" data-method="QRIS" class="payment-method-btn py-2.5 px-2 rounded-xl text-xs font-medium border border-white/[0.08] text-[#a19d96] tap-bounce flex items-center justify-center gap-1.5">
+              <span>QRIS</span>
             </button>
-            <button type="button" data-method="Transfer" class="payment-method-btn py-2 px-2 rounded-xl text-xs font-semibold border border-slate-700 text-slate-300 tap-bounce flex items-center justify-center gap-1.5">
-              <span>🏦</span> Transfer
+            <button type="button" data-method="Transfer" class="payment-method-btn py-2.5 px-2 rounded-xl text-xs font-medium border border-white/[0.08] text-[#a19d96] tap-bounce flex items-center justify-center gap-1.5">
+              <span>Transfer</span>
             </button>
           </div>
         </div>
 
         <!-- Cash Payment Section -->
-        <div id="cash-section" class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-3 space-y-2.5">
-          <label class="block text-xs font-semibold text-slate-300">Uang Tunai Diterima</label>
+        <div id="cash-section" class="bg-white/[0.025] border border-white/[0.06] rounded-2xl p-3.5 space-y-2.5">
+          <label class="block text-[10px] uppercase tracking-wider font-semibold text-[#8d8982]">Uang Diterima</label>
           <div class="relative">
-            <span class="absolute left-3 top-2.5 text-xs text-amber-400 font-bold">Rp</span>
+            <span class="absolute left-3.5 top-2.5 text-xs text-gold-400 font-semibold">Rp</span>
             <input 
               id="cash-input" 
               type="number" 
               placeholder="0" 
-              class="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-3 py-2 text-sm font-mono font-bold text-slate-100 focus:outline-none focus:border-amber-500">
+              class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl pl-10 pr-3 py-2 text-sm font-mono-tabular font-bold text-[#f5f2eb] focus:outline-none focus:border-gold-500/60">
           </div>
 
-          <!-- Quick Cash Chips -->
-          <div id="cash-quick-chips" class="flex flex-wrap gap-1.5 pt-1">
+          <div id="cash-quick-chips" class="flex flex-wrap gap-1.5 pt-0.5">
             <!-- Injected by app.js -->
           </div>
         </div>
 
         <!-- QRIS Simulated Info Section -->
-        <div id="qris-section" class="hidden bg-slate-800/60 border border-slate-700/60 rounded-2xl p-3 text-center space-y-1">
-          <div class="text-3xl">📱</div>
-          <p class="text-xs font-bold text-slate-200">Pembayaran Non-Tunai / QRIS</p>
-          <p class="text-[11px] text-slate-400">Tunjukkan barcode QRIS kafe kepada pelanggan lalu tekan tombol Selesaikan Transaksi.</p>
+        <div id="qris-section" class="hidden bg-white/[0.025] border border-white/[0.06] rounded-2xl p-4 text-center space-y-1.5">
+          <div class="w-10 h-10 rounded-full bg-gold-500/10 border border-gold-500/25 flex items-center justify-center mx-auto text-gold-400">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <p class="text-xs font-semibold text-[#f5f2eb]">Pembayaran Non-Tunai / QRIS</p>
+          <p class="text-[11px] text-[#8d8982]">Tunjukkan kode QRIS kepada tamu, lalu konfirmasi transaksi.</p>
         </div>
 
         <!-- Summary Calculation Box -->
-        <div class="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-3.5 space-y-1.5 text-xs">
-          <div class="flex justify-between text-slate-400">
+        <div class="bg-[#16161a] border border-white/[0.08] rounded-2xl p-4 space-y-2 text-xs">
+          <div class="flex justify-between text-[#8d8982]">
             <span>Subtotal</span>
-            <span id="sheet-subtotal" class="font-mono text-slate-200">Rp 0</span>
+            <span id="sheet-subtotal" class="font-mono-tabular text-[#e5e0d8]">Rp 0</span>
           </div>
-          <div id="sheet-tax-row" class="hidden flex justify-between text-slate-400">
+          <div id="sheet-tax-row" class="hidden flex justify-between text-[#8d8982]">
             <span id="sheet-tax-label">Pajak (0%)</span>
-            <span id="sheet-tax" class="font-mono text-slate-200">Rp 0</span>
+            <span id="sheet-tax" class="font-mono-tabular text-[#e5e0d8]">Rp 0</span>
           </div>
-          <div id="sheet-service-row" class="hidden flex justify-between text-slate-400">
+          <div id="sheet-service-row" class="hidden flex justify-between text-[#8d8982]">
             <span id="sheet-service-label">Service (0%)</span>
-            <span id="sheet-service" class="font-mono text-slate-200">Rp 0</span>
+            <span id="sheet-service" class="font-mono-tabular text-[#e5e0d8]">Rp 0</span>
           </div>
-          <div class="flex justify-between items-center text-sm font-extrabold text-slate-100 pt-1.5 border-t border-slate-700">
-            <span>TOTAL TAGIHAN</span>
-            <span id="sheet-grandtotal" class="font-mono text-amber-400 text-base">Rp 0</span>
+          <div class="flex justify-between items-center text-sm font-bold text-[#f5f2eb] pt-2 border-t border-white/[0.08]">
+            <span class="tracking-wide uppercase text-[11px] text-[#a19d96]">Total Tagihan</span>
+            <span id="sheet-grandtotal" class="font-mono-tabular text-gold-400 text-lg font-extrabold">Rp 0</span>
           </div>
-          <div id="sheet-change-row" class="hidden flex justify-between items-center text-xs font-bold pt-1 border-t border-slate-700/60">
-            <span>Kembalian</span>
-            <span id="sheet-change-display" class="font-mono text-emerald-400 text-sm">Rp 0</span>
+          <div id="sheet-change-row" class="hidden flex justify-between items-center text-xs font-semibold pt-1.5 border-t border-white/[0.06]">
+            <span class="text-[#8d8982]">Kembalian</span>
+            <span id="sheet-change-display" class="font-mono-tabular text-emerald-400 text-sm">Rp 0</span>
           </div>
         </div>
       </div>
 
       <!-- Sheet Footer Actions -->
-      <div id="cart-footer-actions" class="p-3 bg-slate-900 border-t border-slate-800">
+      <div id="cart-footer-actions" class="p-3.5 bg-[#0e0e11] border-t border-white/[0.06]">
         <button 
           id="process-payment-btn"
-          class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black py-3.5 rounded-2xl text-sm shadow-xl shadow-amber-500/20 tap-bounce transition-all">
-          Selesaikan Transaksi & Cetak
+          class="w-full bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-[#08080a] font-bold py-3.5 rounded-2xl text-sm tracking-wide shadow-xl shadow-gold-500/15 tap-bounce transition-all">
+          Selesaikan Transaksi
         </button>
       </div>
     </div>
@@ -404,36 +424,36 @@
 
   <!-- ================= MODAL: DIGITAL RECEIPT (STRUK KASIR) ================= -->
   <div id="receipt-modal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <!-- Backdrop -->
-    <div id="receipt-backdrop" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md"></div>
+    <div id="receipt-backdrop" class="absolute inset-0 bg-black/85 backdrop-blur-md"></div>
 
     <div class="modal-box relative w-full max-w-xs z-10 flex flex-col max-h-[92vh]">
-      <!-- Printable Thermal Paper Area -->
-      <div class="overflow-y-auto no-scrollbar rounded-2xl p-4 receipt-paper shadow-2xl">
+      <div class="overflow-y-auto no-scrollbar rounded-2xl p-5 receipt-paper shadow-2xl">
         <div id="receipt-printable-area">
           <!-- Injected by app.js -->
         </div>
       </div>
 
-      <!-- Receipt Action Buttons (No Print) -->
-      <div class="no-print mt-3 space-y-2">
-        <div class="grid grid-cols-2 gap-2">
+      <!-- Receipt Action Buttons -->
+      <div class="no-print mt-4 space-y-2">
+        <div class="grid grid-cols-2 gap-2.5">
           <button 
             id="print-receipt-btn" 
-            class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 tap-bounce shadow-md">
-            <span>🖨️</span> Cetak Struk
+            class="bg-gradient-to-r from-gold-500 to-gold-600 text-[#08080a] font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 tap-bounce shadow-md">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Cetak
           </button>
           <button 
             id="share-whatsapp-btn" 
-            class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 tap-bounce shadow-md">
-            <span>📲</span> Kirim ke WA
+            class="bg-[#18181c] border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10 font-semibold py-2.5 rounded-xl text-xs flex items-center justify-center gap-1.5 tap-bounce">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            WhatsApp
           </button>
         </div>
 
         <button 
           id="close-receipt-btn" 
-          class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2.5 rounded-xl text-xs tap-bounce">
-          Pesanan Baru / Selesai
+          class="w-full bg-white/[0.08] hover:bg-white/[0.12] text-[#f5f2eb] font-medium py-2.5 rounded-xl text-xs tap-bounce">
+          Selesai & Pesanan Baru
         </button>
       </div>
     </div>
@@ -441,24 +461,24 @@
 
   <!-- ================= MODAL: TAMBAH MENU BARU ================= -->
   <div id="add-menu-modal" class="modal-backdrop hidden fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
 
-    <div class="modal-box relative w-full max-w-sm bg-slate-900 border border-slate-700 rounded-3xl p-4 z-10 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-        <h3 class="text-sm font-bold text-slate-100">Tambah Menu Baru</h3>
-        <button id="close-add-menu-modal" class="text-slate-400 hover:text-slate-200 text-sm font-bold">✕</button>
+    <div class="modal-box relative w-full max-w-sm bg-[#111114] border border-white/[0.1] rounded-3xl p-5 z-10 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+        <h3 class="font-serif-luxury text-lg font-bold text-[#f5f2eb]">Tambah Menu Baru</h3>
+        <button id="close-add-menu-modal" class="text-[#8d8982] hover:text-[#f5f2eb] text-sm font-bold">✕</button>
       </div>
 
-      <form id="add-menu-form" class="space-y-3 pt-3 text-xs">
+      <form id="add-menu-form" class="space-y-3 pt-3.5 text-xs">
         <div>
-          <label class="block text-slate-400 mb-1">Nama Menu</label>
-          <input id="new-menu-name" type="text" required placeholder="Cth: Avocado Coffee" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
+          <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">Nama Menu</label>
+          <input id="new-menu-name" type="text" required placeholder="Cth: Avocado Espresso" class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] focus:outline-none focus:border-gold-500/60">
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-slate-400 mb-1">Kategori</label>
-            <select id="new-menu-category" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500">
+            <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">Kategori</label>
+            <select id="new-menu-category" class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] focus:outline-none focus:border-gold-500/60">
               <option value="Kopi">Kopi</option>
               <option value="Non-Kopi">Non-Kopi</option>
               <option value="Makanan">Makanan</option>
@@ -467,19 +487,19 @@
             </select>
           </div>
           <div>
-            <label class="block text-slate-400 mb-1">URL Foto Produk</label>
-            <input id="new-menu-image" type="url" placeholder="https://..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500 text-xs">
+            <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">URL Foto Produk</label>
+            <input id="new-menu-image" type="url" placeholder="https://..." class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] focus:outline-none focus:border-gold-500/60 text-xs">
           </div>
         </div>
 
         <div>
-          <label class="block text-slate-400 mb-1">Harga (Rp)</label>
-          <input id="new-menu-price" type="number" required placeholder="20000" min="500" step="500" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-slate-100 focus:outline-none focus:border-amber-500 font-mono">
+          <label class="block text-[#8d8982] text-[10px] uppercase tracking-wider mb-1">Harga (Rp)</label>
+          <input id="new-menu-price" type="number" required placeholder="24000" min="500" step="500" class="w-full bg-[#0a0a0c] border border-white/[0.08] rounded-xl px-3 py-2 text-[#f5f2eb] focus:outline-none focus:border-gold-500/60 font-mono-tabular">
         </div>
 
         <div class="pt-2">
-          <button type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-xs shadow-md tap-bounce">
-            Simpan Menu
+          <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-600 text-[#08080a] font-bold py-2.5 rounded-xl text-xs shadow-md tap-bounce">
+            Simpan ke Menu
           </button>
         </div>
       </form>
