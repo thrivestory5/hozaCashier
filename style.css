@@ -72,6 +72,21 @@ body {
   box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.75);
 }
 
+.cinema-card:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.cinema-card-selected {
+  background: linear-gradient(180deg, rgba(36, 29, 22, 0.96) 0%, rgba(18, 16, 14, 0.98) 100%);
+  border: 1px solid rgba(212, 163, 115, 0.55);
+  box-shadow: 0 12px 28px -10px rgba(212, 163, 115, 0.24), inset 0 1px 0 rgba(212, 163, 115, 0.18);
+}
+
+.cinema-card-selected:hover {
+  border-color: rgba(212, 163, 115, 0.88);
+  box-shadow: 0 16px 34px -8px rgba(212, 163, 115, 0.36), inset 0 1px 0 rgba(230, 194, 159, 0.3);
+}
+
 .cinema-card-gold {
   background: linear-gradient(145deg, #1b1714 0%, #100f12 60%, #161310 100%);
   border: 1px solid rgba(212, 163, 115, 0.25);

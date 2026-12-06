@@ -332,8 +332,8 @@ class CafePOS {
       return `
         <div 
           data-id="${item.id}"
-          class="menu-card cinema-card relative rounded-2xl p-2 flex flex-col justify-between transition-all tap-bounce overflow-hidden ${
-            !isAvailable ? "opacity-40 grayscale pointer-events-none" : "active:border-gold-500/50"
+          class="menu-card ${qtyInCart > 0 ? "cinema-card-selected" : "cinema-card"} relative rounded-2xl p-2 flex flex-col justify-between transition-all tap-bounce overflow-hidden cursor-pointer ${
+            !isAvailable ? "opacity-40 grayscale pointer-events-none" : ""
           }">
           
           <!-- Cinematic Product Image -->
