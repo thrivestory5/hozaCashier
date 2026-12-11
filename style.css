@@ -1,38 +1,41 @@
-/* KopiKita POS — Cinematic Minimalist Luxury Theme */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* KopiKita POS — Refero Precision Daylight Counter Theme */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 :root {
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --bg-obsidian: #08080a;
-  --bg-surface: #111114;
-  --bg-elevated: #18181c;
-  --accent-gold: #d4a373;
-  --accent-gold-light: #e6c29f;
+  --bg-canvas: #f6f5f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eeece7;
+  --ink-primary: #141413;
+  --ink-secondary: #575550;
+  --ink-tertiary: #8a867e;
+  --border-hairline: #e4e1da;
+  --accent-copper: #b45309;
+  --accent-copper-soft: #fef3c7;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 * {
-  -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
+  touch-action: manipulation;
 }
 
 body {
   font-family: var(--font-sans);
-  touch-action: manipulation;
   overscroll-behavior-y: none;
-  background-color: var(--bg-obsidian);
-  color: #f5f2eb;
-  background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212, 163, 115, 0.11), transparent 70%),
-    radial-gradient(circle at 85% 85%, rgba(212, 163, 115, 0.04), transparent 50%);
-  background-attachment: fixed;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
 }
 
-.font-serif-luxury {
-  font-family: var(--font-serif);
+button, a {
+  -webkit-tap-highlight-color: rgba(20, 20, 19, 0.08);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-copper);
+  outline-offset: 2px;
 }
 
 .font-mono-tabular {
@@ -59,44 +62,39 @@ body {
 
 /* Interactive touch press effect */
 .tap-bounce {
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 .tap-bounce:active {
-  transform: scale(0.965);
+  transform: scale(0.97);
 }
 
-/* Subtle cinema card sheen */
-.cinema-card {
-  background: linear-gradient(180deg, rgba(24, 24, 28, 0.92) 0%, rgba(15, 15, 18, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.75);
+/* Interactive Menu Tile */
+.menu-tile {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04);
 }
 
-.cinema-card:hover {
-  border-color: rgba(255, 255, 255, 0.16);
+.menu-tile:hover {
+  border-color: #cbc6bc;
+  box-shadow: 0 4px 12px rgba(20, 20, 19, 0.06);
 }
 
-.cinema-card-selected {
-  background: linear-gradient(180deg, rgba(36, 29, 22, 0.96) 0%, rgba(18, 16, 14, 0.98) 100%);
-  border: 1px solid rgba(212, 163, 115, 0.55);
-  box-shadow: 0 12px 28px -10px rgba(212, 163, 115, 0.24), inset 0 1px 0 rgba(212, 163, 115, 0.18);
+.menu-tile-selected {
+  background-color: #fffdf9;
+  border: 1.5px solid var(--accent-copper);
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.12);
 }
 
-.cinema-card-selected:hover {
-  border-color: rgba(212, 163, 115, 0.88);
-  box-shadow: 0 16px 34px -8px rgba(212, 163, 115, 0.36), inset 0 1px 0 rgba(230, 194, 159, 0.3);
-}
-
-.cinema-card-gold {
-  background: linear-gradient(145deg, #1b1714 0%, #100f12 60%, #161310 100%);
-  border: 1px solid rgba(212, 163, 115, 0.25);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(212, 163, 115, 0.15);
+.menu-tile-selected:hover {
+  border-color: #92400e;
+  box-shadow: 0 8px 20px rgba(180, 83, 9, 0.18);
 }
 
 @keyframes scaleIn {
   from {
     opacity: 0;
-    transform: scale(0.75);
+    transform: scale(0.8);
   }
   to {
     opacity: 1;
@@ -105,45 +103,46 @@ body {
 }
 
 .animate-scaleIn {
-  animation: scaleIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: scaleIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Bottom Sheet Animations */
+/* Bottom Sheet & Modal Scroll Containment */
 .sheet-backdrop {
-  transition: opacity 0.28s ease;
+  transition: opacity 0.25s ease;
 }
 .sheet-backdrop.hidden {
   opacity: 0;
   pointer-events: none;
 }
 .sheet-content {
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overscroll-behavior: contain;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .sheet-backdrop.hidden .sheet-content {
   transform: translateY(100%);
 }
 
-/* Modal fade scale */
 .modal-backdrop {
-  transition: opacity 0.22s ease;
+  transition: opacity 0.2s ease;
 }
 .modal-backdrop.hidden {
   opacity: 0;
   pointer-events: none;
 }
 .modal-backdrop.hidden .modal-box {
-  transform: scale(0.95) translateY(8px);
+  transform: scale(0.96) translateY(6px);
 }
 .modal-box {
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  overscroll-behavior: contain;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Receipt Struk thermal styling */
 .receipt-paper {
   font-family: var(--font-mono);
-  background: #fcfbf9;
-  color: #161618;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+  background: #ffffff;
+  color: #141413;
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.35);
   position: relative;
 }
 .receipt-paper::before,
@@ -157,11 +156,11 @@ body {
 }
 .receipt-paper::before {
   top: -8px;
-  background-image: radial-gradient(circle at 7px 0, transparent 7px, #fcfbf9 8px);
+  background-image: radial-gradient(circle at 7px 0, transparent 7px, #ffffff 8px);
 }
 .receipt-paper::after {
   bottom: -8px;
-  background-image: radial-gradient(circle at 7px 8px, transparent 7px, #fcfbf9 8px);
+  background-image: radial-gradient(circle at 7px 8px, transparent 7px, #ffffff 8px);
 }
 
 /* Print thermal styling */

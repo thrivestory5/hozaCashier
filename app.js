@@ -278,10 +278,10 @@ class CafePOS {
       return `
         <button 
           data-category="${cat}"
-          class="cat-chip whitespace-nowrap px-4 py-1.5 rounded-full text-[11px] tracking-wide transition-all tap-bounce ${
+          class="cat-chip whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs transition-all tap-bounce ${
             isActive 
-              ? "bg-gold-500 text-[#08080a] font-bold shadow-[0_4px_14px_rgba(212,163,115,0.28)]" 
-              : "bg-white/[0.04] text-[#a19d96] border border-white/[0.07] hover:bg-white/[0.08] font-medium"
+              ? "bg-[#141413] text-white font-semibold" 
+              : "bg-white text-[#575550] border border-[#e4e1da] hover:border-[#cbc6bc] font-medium"
           }">
           ${cat}
         </button>
@@ -312,10 +312,10 @@ class CafePOS {
 
     if (filtered.length === 0) {
       container.innerHTML = `
-        <div class="col-span-2 py-20 text-center text-[#7c7870]">
-          <svg class="w-8 h-8 mx-auto mb-3 text-[#524f4a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <p class="text-sm font-medium text-[#a19d96]">Menu tidak ditemukan</p>
-          <p class="text-[11px] text-[#64615b] mt-1">Coba kata kunci lain</p>
+        <div class="col-span-2 py-20 text-center text-[#8a867e]">
+          <svg class="w-8 h-8 mx-auto mb-3 text-[#cbc6bc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <p class="text-sm font-semibold text-[#575550]">Menu tidak ditemukan</p>
+          <p class="text-xs text-[#8a867e] mt-1">Coba kata kunci lain</p>
         </div>
       `;
       return;
@@ -332,12 +332,12 @@ class CafePOS {
       return `
         <div 
           data-id="${item.id}"
-          class="menu-card ${qtyInCart > 0 ? "cinema-card-selected" : "cinema-card"} relative rounded-2xl p-2 flex flex-col justify-between transition-all tap-bounce overflow-hidden cursor-pointer ${
-            !isAvailable ? "opacity-40 grayscale pointer-events-none" : ""
+          class="menu-card ${qtyInCart > 0 ? "menu-tile-selected" : "menu-tile"} relative rounded-2xl p-2 flex flex-col justify-between transition-all tap-bounce overflow-hidden cursor-pointer ${
+            !isAvailable ? "opacity-45 grayscale pointer-events-none" : ""
           }">
           
-          <!-- Cinematic Product Image -->
-          <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#18181c] mb-2.5">
+          <!-- Crisp Daylight Product Image -->
+          <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#eeece7] mb-2">
             <img 
               src="${imgSrc}" 
               alt="${item.name}" 
@@ -345,31 +345,29 @@ class CafePOS {
               onerror="this.onerror=null; this.src='${fallbackImg}'"
               class="w-full h-full object-cover">
             
-            <div class="absolute inset-0 bg-gradient-to-t from-[#111114]/90 via-[#111114]/15 to-transparent"></div>
-            
-            <span class="absolute bottom-1.5 left-2 text-[9px] font-semibold uppercase tracking-[0.14em] px-2 py-0.5 rounded-md bg-black/65 text-[#e5e0d8] backdrop-blur-md border border-white/10">
+            <span class="absolute bottom-1.5 left-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/92 text-[#141413] backdrop-blur-sm border border-black/5">
               ${item.category}
             </span>
 
             ${qtyInCart > 0 ? `
-              <div class="absolute top-1.5 right-1.5 bg-gold-500 text-[#08080a] font-extrabold text-[11px] w-6 h-6 rounded-full flex items-center justify-center shadow-lg animate-scaleIn border-2 border-[#111114]">
+              <div class="absolute top-1.5 right-1.5 bg-[#b45309] text-white font-bold text-[11px] w-6 h-6 rounded-full flex items-center justify-center shadow-sm animate-scaleIn border-2 border-white font-mono-tabular">
                 ${qtyInCart}
               </div>
             ` : ""}
           </div>
 
           <div class="px-0.5">
-            <h3 class="text-xs font-semibold text-[#f5f2eb] line-clamp-2 leading-snug tracking-tight">${item.name}</h3>
+            <h3 class="text-xs font-semibold text-[#141413] line-clamp-2 leading-snug">${item.name}</h3>
           </div>
 
-          <div class="mt-2.5 px-0.5 pt-2 border-t border-white/[0.06] flex items-center justify-between gap-1">
-            <span class="text-xs font-bold text-gold-400 font-mono-tabular truncate">${this.formatRupiah(item.price)}</span>
-            <div class="flex items-center gap-1.5 shrink-0">
+          <div class="mt-2 px-0.5 pt-2 border-t border-[#e4e1da] flex items-center justify-between gap-1">
+            <span class="text-xs font-bold text-[#141413] font-mono-tabular truncate">${this.formatRupiah(item.price)}</span>
+            <div class="flex items-center gap-1 shrink-0">
               ${qtyInCart > 0 ? `
                 <button 
                   data-minus-id="${item.id}"
                   aria-label="Kurangi jumlah"
-                  class="minus-item-btn w-7 h-7 rounded-full bg-white/[0.07] hover:bg-rose-500/20 hover:text-rose-400 border border-white/[0.1] text-[#e5e0d8] flex items-center justify-center font-medium text-base tap-bounce transition-colors animate-scaleIn">
+                  class="minus-item-btn w-7 h-7 rounded-full bg-[#f6f5f2] hover:bg-rose-50 hover:text-rose-700 border border-[#e4e1da] text-[#141413] flex items-center justify-center font-semibold text-base tap-bounce transition-colors animate-scaleIn">
                   −
                 </button>
               ` : ""}
@@ -378,8 +376,8 @@ class CafePOS {
                 aria-label="Tambah jumlah"
                 class="add-item-btn w-7 h-7 rounded-full ${
                   qtyInCart > 0 
-                    ? "bg-gold-500 text-[#08080a] border border-gold-400/50 font-bold" 
-                    : "bg-white/[0.07] hover:bg-gold-500 hover:text-[#08080a] border border-white/[0.1] text-gold-400 font-medium"
+                    ? "bg-[#b45309] text-white border border-[#b45309] font-semibold" 
+                    : "bg-[#f6f5f2] hover:bg-[#141413] hover:text-white border border-[#e4e1da] text-[#141413] font-medium"
                 } flex items-center justify-center text-base tap-bounce transition-colors">
                 +
               </button>
@@ -559,30 +557,32 @@ class CafePOS {
     if (footerActionsEl) footerActionsEl.classList.remove("hidden");
 
     itemsListEl.innerHTML = this.cart.map(item => `
-      <div class="bg-white/[0.03] border border-white/[0.07] rounded-2xl p-3 flex flex-col gap-2.5">
+      <div class="py-3 first:pt-0 last:pb-0 flex flex-col gap-2">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
             <img 
               src="${item.image || fallbackImg}" 
               alt="${item.name}"
               onerror="this.onerror=null; this.src='${fallbackImg}'"
-              class="w-11 h-11 rounded-xl object-cover bg-[#18181c] border border-white/[0.06]">
+              class="w-11 h-11 rounded-xl object-cover bg-[#eeece7] border border-[#e4e1da]">
             <div>
-              <h4 class="text-xs font-semibold text-[#f5f2eb] leading-tight">${item.name}</h4>
-              <p class="text-xs font-bold text-gold-400 font-mono-tabular mt-0.5">${this.formatRupiah(item.price)}</p>
+              <h4 class="text-xs font-semibold text-[#141413] leading-tight">${item.name}</h4>
+              <p class="text-xs font-semibold text-[#575550] font-mono-tabular mt-0.5">${this.formatRupiah(item.price)}</p>
             </div>
           </div>
           
-          <div class="flex items-center gap-1.5 bg-[#0a0a0c] rounded-xl p-1 border border-white/[0.08]">
+          <div class="flex items-center gap-1.5 bg-[#f6f5f2] rounded-xl p-1 border border-[#e4e1da]">
             <button 
               data-minus="${item.id}"
-              class="w-6 h-6 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-[#e5e0d8] flex items-center justify-center font-bold text-xs tap-bounce">
-              -
+              aria-label="Kurangi jumlah"
+              class="w-6 h-6 rounded-lg bg-white hover:bg-[#eeece7] text-[#141413] border border-[#e4e1da] flex items-center justify-center font-bold text-xs tap-bounce">
+              −
             </button>
-            <span class="text-xs font-bold w-5 text-center text-[#f5f2eb] font-mono-tabular">${item.qty}</span>
+            <span class="text-xs font-bold w-5 text-center text-[#141413] font-mono-tabular">${item.qty}</span>
             <button 
               data-plus="${item.id}"
-              class="w-6 h-6 rounded-lg bg-gold-500 hover:bg-gold-400 text-[#08080a] flex items-center justify-center font-bold text-xs tap-bounce">
+              aria-label="Tambah jumlah"
+              class="w-6 h-6 rounded-lg bg-[#141413] hover:bg-[#2a2927] text-white flex items-center justify-center font-bold text-xs tap-bounce">
               +
             </button>
           </div>
@@ -594,8 +594,8 @@ class CafePOS {
             type="text" 
             data-note-id="${item.id}"
             value="${item.note || ""}" 
-            placeholder="Catatan (cth: Less Ice, Panas, Gula Pisah...)" 
-            class="w-full text-[11px] bg-[#0a0a0c] border border-white/[0.07] rounded-xl px-3 py-1.5 text-[#f5f2eb] placeholder-[#524f4a] focus:outline-none focus:border-gold-500/60">
+            placeholder="Catatan (cth: Less Ice, Panas, Gula Pisah…)" 
+            class="w-full text-[11px] bg-[#f6f5f2] border border-[#e4e1da] rounded-xl px-3 py-1.5 text-[#141413] placeholder-[#8a867e] focus:bg-white focus:border-[#b45309] focus:outline-none">
         </div>
       </div>
     `).join("");
@@ -660,7 +660,7 @@ class CafePOS {
       <button 
         type="button"
         data-amount="${s.amount}"
-        class="quick-cash-chip text-[11px] font-medium px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] hover:border-gold-500/60 hover:bg-white/[0.08] text-[#e5e0d8] tap-bounce">
+        class="quick-cash-chip text-[11px] font-medium px-3 py-1.5 rounded-xl bg-[#f6f5f2] border border-[#e4e1da] hover:border-[#b45309] hover:bg-white text-[#141413] tap-bounce">
         ${s.label}
       </button>
     `).join("");
@@ -690,14 +690,14 @@ class CafePOS {
       if (this.cashAmount >= totals.grandTotal) {
         changeRow.classList.remove("hidden");
         changeDisplay.textContent = this.formatRupiah(change);
-        changeDisplay.className = "text-sm font-extrabold text-emerald-400 font-mono";
+        changeDisplay.className = "text-sm font-bold text-emerald-700 font-mono-tabular";
         payBtn.disabled = false;
         payBtn.classList.remove("opacity-50", "pointer-events-none");
       } else {
         if (this.cashAmount > 0) {
           changeRow.classList.remove("hidden");
           changeDisplay.textContent = "Kurang " + this.formatRupiah(Math.abs(change));
-          changeDisplay.className = "text-sm font-extrabold text-rose-400 font-mono";
+          changeDisplay.className = "text-sm font-bold text-rose-700 font-mono-tabular";
           payBtn.disabled = true;
           payBtn.classList.add("opacity-50", "pointer-events-none");
         } else {
@@ -920,10 +920,10 @@ class CafePOS {
 
     if (this.transactions.length === 0) {
       listEl.innerHTML = `
-        <div class="py-14 text-center text-[#7c7870]">
-          <svg class="w-8 h-8 mx-auto mb-3 text-[#524f4a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <p class="text-sm font-medium text-[#a19d96]">Belum ada transaksi</p>
-          <p class="text-[11px] text-[#64615b] mt-1">Transaksi selesai akan tercatat di sini</p>
+        <div class="py-14 text-center text-[#8a867e]">
+          <svg class="w-8 h-8 mx-auto mb-3 text-[#cbc6bc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <p class="text-sm font-semibold text-[#575550]">Belum ada transaksi</p>
+          <p class="text-xs text-[#8a867e] mt-1">Transaksi selesai akan tercatat di sini</p>
         </div>
       `;
       return;
@@ -932,14 +932,14 @@ class CafePOS {
     listEl.innerHTML = this.transactions.map(trx => {
       const itemsSummary = trx.items.map(i => `${i.qty}x ${i.name}`).join(", ");
       return `
-        <div class="cinema-card rounded-2xl p-3.5 space-y-2.5">
+        <div class="py-3.5 space-y-2">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/[0.05] text-gold-400 font-mono-tabular border border-white/[0.06]">#${trx.id}</span>
-              <span class="text-[11px] text-[#7c7870] font-mono-tabular">${trx.timeFormatted}</span>
+              <span class="text-[11px] font-semibold text-[#141413] font-mono-tabular">#${trx.id}</span>
+              <span class="text-[11px] text-[#8a867e] font-mono-tabular">${trx.timeFormatted}</span>
             </div>
-            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-              trx.paymentMethod === "Tunai" ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/25" : "bg-gold-500/10 text-gold-400 border border-gold-500/25"
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md ${
+              trx.paymentMethod === "Tunai" ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-[#fef3c7] text-[#92400e] border border-[#fde68a]"
             }">
               ${trx.paymentMethod}
             </span>
@@ -947,17 +947,17 @@ class CafePOS {
 
           <div class="flex justify-between items-start gap-2">
             <div>
-              <p class="text-xs font-semibold text-[#f5f2eb]">${trx.customerName} <span class="text-[11px] font-normal text-[#7c7870]">(${trx.orderType} • ${trx.tableNumber})</span></p>
-              <p class="text-[11px] text-[#8d8982] line-clamp-1 mt-0.5">${itemsSummary}</p>
+              <p class="text-xs font-semibold text-[#141413]">${trx.customerName} <span class="text-[11px] font-normal text-[#8a867e]">(${trx.orderType} • ${trx.tableNumber})</span></p>
+              <p class="text-[11px] text-[#575550] line-clamp-1 mt-0.5">${itemsSummary}</p>
             </div>
-            <p class="text-sm font-bold text-gold-400 font-mono-tabular whitespace-nowrap">${this.formatRupiah(trx.grandTotal)}</p>
+            <p class="text-sm font-bold text-[#141413] font-mono-tabular whitespace-nowrap">${this.formatRupiah(trx.grandTotal)}</p>
           </div>
 
-          <div class="pt-2 border-t border-white/[0.06] flex justify-end">
+          <div class="flex justify-end pt-0.5">
             <button 
               data-reprint-id="${trx.id}"
-              class="px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.07] text-[11px] font-medium text-[#e5e0d8] flex items-center gap-1.5 tap-bounce">
-              <svg class="w-3 h-3 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              class="px-3 py-1.5 rounded-lg bg-white hover:bg-[#eeece7] border border-[#e4e1da] text-[11px] font-semibold text-[#141413] flex items-center gap-1.5 tap-bounce">
+              <svg class="w-3 h-3 text-[#575550]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
               Cetak Struk
             </button>
           </div>
@@ -981,35 +981,36 @@ class CafePOS {
     const fallbackImg = "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80";
 
     menuListEl.innerHTML = this.menu.map(item => `
-      <div class="cinema-card rounded-2xl p-3 flex items-center justify-between">
-        <div class="flex items-center gap-3">
+      <div class="py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
           <img 
             src="${item.image || fallbackImg}" 
             alt="${item.name}"
             onerror="this.onerror=null; this.src='${fallbackImg}'"
-            class="w-12 h-12 rounded-xl object-cover bg-[#18181c] border border-white/[0.07]">
-          <div>
-            <h4 class="text-xs font-semibold text-[#f5f2eb] leading-tight">${item.name}</h4>
+            class="w-11 h-11 rounded-xl object-cover bg-[#eeece7] border border-[#e4e1da] shrink-0">
+          <div class="min-w-0">
+            <h4 class="text-xs font-semibold text-[#141413] leading-tight truncate">${item.name}</h4>
             <div class="flex items-center gap-2 mt-1">
-              <span class="text-xs font-bold text-gold-400 font-mono-tabular">${this.formatRupiah(item.price)}</span>
-              <span class="text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/[0.05] text-[#a19d96]">${item.category}</span>
+              <span class="text-xs font-bold text-[#141413] font-mono-tabular">${this.formatRupiah(item.price)}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#eeece7] text-[#575550] font-medium">${item.category}</span>
             </div>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 shrink-0">
           <button 
             data-toggle-avail="${item.id}"
-            class="text-[11px] px-2.5 py-1.5 rounded-xl font-semibold tap-bounce ${
+            class="text-[11px] px-2.5 py-1.5 rounded-lg font-semibold tap-bounce ${
               item.available !== false 
-                ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/25" 
-                : "bg-rose-500/10 text-rose-400 border border-rose-500/25"
+                ? "bg-emerald-50 text-emerald-700 border border-emerald-200" 
+                : "bg-rose-50 text-rose-700 border border-rose-200"
             }">
             ${item.available !== false ? "Tersedia" : "Habis"}
           </button>
           <button 
             data-delete-menu="${item.id}"
-            class="w-8 h-8 rounded-xl bg-white/[0.04] hover:bg-rose-500/15 border border-white/[0.07] text-[#8d8982] hover:text-rose-400 flex items-center justify-center tap-bounce transition-colors">
+            aria-label="Hapus menu"
+            class="w-8 h-8 rounded-lg bg-white hover:bg-rose-50 border border-[#e4e1da] text-[#8a867e] hover:text-rose-700 flex items-center justify-center tap-bounce transition-colors">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
           </button>
         </div>
@@ -1101,11 +1102,11 @@ class CafePOS {
     document.querySelectorAll(".order-type-chip").forEach(chip => {
       chip.addEventListener("click", (e) => {
         document.querySelectorAll(".order-type-chip").forEach(c => {
-          c.classList.remove("bg-gold-500", "text-[#08080a]", "font-bold");
-          c.classList.add("bg-white/[0.04]", "text-[#a19d96]", "font-medium");
+          c.classList.remove("bg-white", "text-[#141413]", "font-semibold", "shadow-sm");
+          c.classList.add("text-[#575550]", "font-medium");
         });
-        e.currentTarget.classList.remove("bg-white/[0.04]", "text-[#a19d96]", "font-medium");
-        e.currentTarget.classList.add("bg-gold-500", "text-[#08080a]", "font-bold");
+        e.currentTarget.classList.remove("text-[#575550]", "font-medium");
+        e.currentTarget.classList.add("bg-white", "text-[#141413]", "font-semibold", "shadow-sm");
         this.orderType = e.currentTarget.dataset.type;
       });
     });
@@ -1130,11 +1131,11 @@ class CafePOS {
     document.querySelectorAll(".payment-method-btn").forEach(btn => {
       btn.addEventListener("click", (e) => {
         document.querySelectorAll(".payment-method-btn").forEach(b => {
-          b.classList.remove("border-gold-500", "bg-gold-500/10", "text-gold-400", "font-bold");
-          b.classList.add("border-white/[0.08]", "text-[#a19d96]", "font-medium");
+          b.classList.remove("border-[1.5px]", "border-[#b45309]", "bg-[#fef3c7]/50", "text-[#92400e]", "font-semibold");
+          b.classList.add("border", "border-[#e4e1da]", "text-[#575550]", "font-medium");
         });
-        e.currentTarget.classList.remove("border-white/[0.08]", "text-[#a19d96]", "font-medium");
-        e.currentTarget.classList.add("border-gold-500", "bg-gold-500/10", "text-gold-400", "font-bold");
+        e.currentTarget.classList.remove("border", "border-[#e4e1da]", "text-[#575550]", "font-medium");
+        e.currentTarget.classList.add("border-[1.5px]", "border-[#b45309]", "bg-[#fef3c7]/50", "text-[#92400e]", "font-semibold");
         this.paymentMethod = e.currentTarget.dataset.method;
         this.updatePaymentFields(this.calculateTotals());
       });
@@ -1306,12 +1307,12 @@ class CafePOS {
       const label = btn.querySelector(".nav-label");
 
       if (isTarget) {
-        btn.classList.add("text-gold-400");
-        btn.classList.remove("text-[#7c7870]");
+        btn.classList.add("text-[#141413]");
+        btn.classList.remove("text-[#8a867e]");
         if (label) label.classList.add("font-semibold");
       } else {
-        btn.classList.remove("text-gold-400");
-        btn.classList.add("text-[#7c7870]");
+        btn.classList.remove("text-[#141413]");
+        btn.classList.add("text-[#8a867e]");
         if (label) label.classList.remove("font-semibold");
       }
     });
